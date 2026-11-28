@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BYREIIS — Wanderson Reis</title>
+  <meta name="description" content="Portfólio digital de Wanderson Reis (BYREIIS) — Estudante do 6º período de Ciência da Computação e desenvolvedor." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #05070b;
+      --card: #0b0f17;
+      --border: #182030;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --blue: #00a3ff;
+      --red: #e11d48;
+      --red-dark: #be123c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1rem 0.75rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 2rem 1.5rem;
+      }
+    }
+
+    ::selection {
+      background: rgba(0, 163, 255, 0.3);
+      color: #fff;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    /* Cabeçalho */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: rgba(11, 15, 23, 0.95);
+      padding: 0.875rem 1.25rem;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .brand-name span {
+      color: var(--blue);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    nav a.nav-gh:hover {
+      color: var(--blue);
+    }
+
+    .btn-nav-wa {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(225, 29, 72, 0.4);
+      background: rgba(225, 29, 72, 0.12);
+      padding: 0.4rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text) !important;
+      transition: background 0.2s ease;
+    }
+
+    .btn-nav-wa:hover {
+      background: rgba(225, 29, 72, 0.24);
+    }
+
+    /* Bento Grid */
+    .bento-main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.875rem;
+    }
+
+    @media (min-width: 1024px) {
+      .bento-main {
+        grid-template-columns: 8fr 4fr;
+      }
+    }
+
+    .col-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    .row-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.875rem;
+    }
+
+    @media (min-width: 768px) {
+      .row-top {
+        grid-template-columns: 7fr 5fr;
+      }
+    }
+
+    .row-bottom {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.875rem;
+    }
+
+    @media (min-width: 768px) {
+      .row-bottom {
+        grid-template-columns: 7fr 5fr;
+      }
+    }
+
+    .col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 1.75rem;
+      }
+    }
+
+    /* Hero Card */
+    .hero-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .glow-blue {
+      position: absolute;
+      top: -6rem;
+      right: -6rem;
+      width: 14rem;
+      height: 14rem;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(0, 163, 255, 0.22), transparent 70%);
+      filter: blur(32px);
+      pointer-events: none;
+    }
+
+    .glow-red {
+      position: absolute;
+      bottom: -6rem;
+      left: -6rem;
+      width: 12rem;
+      height: 12rem;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(225, 29, 72, 0.18), transparent 70%);
+      filter: blur(32px);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 0.35rem 0.8rem;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .dot-b {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .dot-r {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      margin-left: -4px;
+    }
+
+    .hero-content {
+      margin-top: 2.25rem;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .hero-role {
+      margin-top: 0.85rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Foto Card */
+    .photo-card {
+      padding: 0;
+      min-height: 340px;
+      aspect-ratio: 3 / 4;
+      box-shadow: 0 0 30px rgba(0, 163, 255, 0.08);
+    }
+
+    @media (min-width: 1024px) {
+      .photo-card {
+        aspect-ratio: auto;
+      }
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.02);
+    }
+
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      background: linear-gradient(180deg, #0e1525 0%, #080b12 100%);
+    }
+
+    .photo-fallback-box {
+      width: 5.5rem;
+      height: 5.5rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(5, 7, 11, 0.9) 0%, rgba(5, 7, 11, 0.12) 45%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .photo-badge {
+      position: absolute;
+      bottom: 0.875rem;
+      left: 0.875rem;
+      right: 0.875rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(5, 7, 11, 0.85);
+      padding: 0.65rem 0.875rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .photo-badge-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .photo-badge-tag {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.65rem;
+      color: var(--muted);
+    }
+
+    /* Sobre Mim */
+    .about-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .section-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--blue);
+    }
+
+    .about-text {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+    }
+
+    .skills-wrap {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .skills-label {
+      display: block;
+      margin-bottom: 0.65rem;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .skill-tag {
+      border-radius: 0.4rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 0.28rem 0.6rem;
+      font-size: 0.7rem;
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+
+    .skill-tag:hover {
+      border-color: rgba(0, 163, 255, 0.45);
+      color: var(--text);
+    }
+
+    .skill-tag.highlight {
+      border-color: rgba(0, 163, 255, 0.5);
+      background: rgba(0, 163, 255, 0.1);
+      color: var(--text);
+    }
+
+    /* WhatsApp Card */
+    .wa-card {
+      border-color: rgba(225, 29, 72, 0.35);
+      background: linear-gradient(135deg, #130910 0%, #0b0f17 55%, #080e1a 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .wa-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--red);
+    }
+
+    .wa-card h2 {
+      margin-top: 0.5rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .wa-card p {
+      margin-top: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .btn-wa {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      border-radius: 0.75rem;
+      background: var(--red);
+      padding: 0.85rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 0 24px rgba(225, 29, 72, 0.3);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-wa:hover {
+      background: var(--red-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-wa-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* GitHub Card */
+    .gh-card {
+      border-color: rgba(0, 163, 255, 0.3);
+      background: linear-gradient(180deg, #0c1629 0%, #0b0f17 100%);
+      padding: 1.35rem 1.5rem;
+    }
+
+    .gh-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .gh-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .gh-icon-box {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 0.7rem;
+      border: 1px solid rgba(0, 163, 255, 0.3);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+    }
+
+    .gh-title-wrap h2 {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .gh-title-wrap span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 0.38rem 0.65rem;
+      font-size: 0.68rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-copy:hover {
+      color: #fff;
+      border-color: rgba(0, 163, 255, 0.45);
+    }
+
+    .code-box {
+      margin-top: 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+      background: rgba(5, 7, 11, 0.95);
+      padding: 0.875rem;
+      font-size: 0.72rem;
+      line-height: 1.6;
+    }
+
+    .code-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding-bottom: 0.55rem;
+      margin-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-filename {
+      margin-left: 0.25rem;
+      font-size: 0.65rem;
+      color: var(--dim);
+    }
+
+    .c-red { color: var(--red); }
+    .c-blue { color: var(--blue); }
+    .c-sky { color: #38bdf8; }
+    .c-rose { color: #f43f5e; }
+    .c-muted { color: var(--muted); }
+    .c-light { color: #cbd5e1; }
+
+    .btn-gh {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(0, 163, 255, 0.4);
+      background: rgba(0, 163, 255, 0.1);
+      padding: 0.75rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .btn-gh:hover {
+      background: rgba(0, 163, 255, 0.2);
+    }
+
+    /* Redes Sociais */
+    .socials-card {
+      flex: 1;
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .socials-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.65rem;
+    }
+
+    .socials-head span {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .social-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .social-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .social-item:first-child {
+      padding-top: 0.35rem;
+    }
+
+    .social-item:last-child {
+      padding-bottom: 0.25rem;
+      border-bottom: none;
+    }
+
+    .social-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .social-icon {
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 0.55rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .social-item:hover .social-icon {
+      border-color: rgba(0, 163, 255, 0.45);
+      color: var(--blue);
+    }
+
+    .social-item.yt:hover .social-icon {
+      border-color: rgba(225, 29, 72, 0.45);
+      color: var(--red);
+    }
+
+    .social-name {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      transition: color 0.2s ease;
+    }
+
+    .social-item:hover .social-name {
+      color: var(--blue);
+    }
+
+    .social-handle {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--dim);
+    }
+
+    .social-arrow {
+      color: var(--dim);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .social-item:hover .social-arrow {
+      color: var(--red);
+      transform: translate(2px, -2px);
+    }
+
+    /* Footer */
+    footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.25rem 0.5rem 0;
+      font-size: 0.7rem;
+      color: var(--dim);
+    }
+
+    @media (min-width: 640px) {
+      footer {
+        flex-direction: row;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Cabeçalho -->
+    <header>
+      <a href="#" class="brand">
+        <svg width="32" height="32" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="wrGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00A3FF" />
+              <stop offset="70%" stop-color="#0070F3" />
+              <stop offset="100%" stop-color="#E11D48" />
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="56" height="56" rx="14" fill="#070A10" stroke="url(#wrGrad)" stroke-width="2.2" />
+          <path d="M14 22L19 42L25 27L31 42L36 22" stroke="#F8FAFC" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M40 42V22H47.5C50.5 22 52.5 23.8 52.5 26.8C52.5 29.6 50.6 31.4 47.6 31.6H40M47 31.8L52.5 42" stroke="#00A3FF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="52" cy="14" r="2.2" fill="#E11D48" />
+        </svg>
+        <span class="brand-name mono">BY<span>REIIS</span></span>
+      </a>
+
+      <nav aria-label="Atalhos">
+        <a href="#sobre">Sobre</a>
+        <a href="https://github.com/byreiis" target="_blank" rel="noopener noreferrer" class="nav-gh">GitHub</a>
+        <!-- Troque 5598900000000 pelo seu WhatsApp com DDI + DDD -->
+        <a href="https://wa.me/5598900000000" target="_blank" rel="noopener noreferrer" class="btn-nav-wa">WhatsApp</a>
+      </nav>
+    </header>
+
+    <!-- Bento Grid Principal -->
+    <main class="bento-main">
+      <div class="col-left">
+        <div class="row-top">
+          <!-- Hero -->
+          <section class="card hero-card">
+            <div class="glow-blue" aria-hidden="true"></div>
+            <div class="glow-red" aria-hidden="true"></div>
+
+            <div class="hero-top">
+              <span class="pill mono">
+                <span class="dot-b"></span>
+                <span class="dot-r"></span>
+                CIÊNCIA DA COMPUTAÇÃO
+              </span>
+
+              <svg width="52" height="52" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <circle cx="40" cy="40" r="32" stroke="#182030" stroke-width="1" stroke-dasharray="3 3" />
+                <ellipse cx="40" cy="40" rx="30" ry="12" transform="rotate(-30 40 40)" stroke="#00A3FF" stroke-opacity="0.45" stroke-width="1.1" />
+                <ellipse cx="40" cy="40" rx="30" ry="12" transform="rotate(30 40 40)" stroke="#E11D48" stroke-opacity="0.4" stroke-width="1.1" />
+                <circle cx="40" cy="40" r="3" fill="#00A3FF" />
+              </svg>
+            </div>
+
+            <div class="hero-content">
+              <h1>Desenvolvimento de software e sistemas web com foco em código limpo e soluções reais.</h1>
+              <p class="hero-role mono">Ciência da Computação • 6º Período</p>
+            </div>
+          </section>
+
+          <!-- Foto (salve sua imagem na mesma pasta como wanderson-reis.jpg) -->
+          <section class="card photo-card">
+            <div id="photo-fallback" class="photo-fallback">
+              <div class="photo-fallback-box">
+                <svg width="48" height="48" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="4" y="4" width="56" height="56" rx="14" fill="#070A10" stroke="#00A3FF" stroke-width="2" />
+                  <path d="M14 22L19 42L25 27L31 42L36 22" stroke="#F8FAFC" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M40 42V22H47.5C50.5 22 52.5 23.8 52.5 26.8C52.5 29.6 50.6 31.4 47.6 31.6H40M47 31.8L52.5 42" stroke="#00A3FF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="52" cy="14" r="2.2" fill="#E11D48" />
+                </svg>
+              </div>
+              <p class="mono" style="font-size:0.75rem;letter-spacing:0.12em;">WANDERSON REIS</p>
+              <p style="font-size:0.68rem;color:var(--muted);margin-top:0.3rem;">Salve sua foto como wanderson-reis.jpg</p>
+            </div>
+
+            <img
+              id="profile-photo"
+              src="wanderson-reis.jpg"
+              alt="Wanderson Reis — Ciência da Computação"
+              onload="document.getElementById('photo-fallback').style.display='none'"
+              onerror="this.style.display='none'"
+            />
+
+            <div class="photo-overlay" aria-hidden="true"></div>
+
+            <div class="photo-badge">
+              <span class="photo-badge-name">Wanderson Reis</span>
+              <span class="photo-badge-tag mono">
+                <span class="dot-b" style="width:6px;height:6px;"></span>
+                <span class="dot-r" style="width:6px;height:6px;margin-left:0;"></span>
+                BYREIIS
+              </span>
+            </div>
+          </section>
+        </div>
+
+        <div class="row-bottom">
+          <!-- Sobre Mim + Conhecimentos -->
+          <section id="sobre" class="card about-card">
+            <div>
+              <span class="section-tag mono">Sobre mim</span>
+              <p class="about-text">
+                Estudante do 6º período de Ciência da Computação, apaixonado por tecnologia, inovação e desenvolvimento. Construo minha trajetória através de estudos contínuos, projetos práticos e evolução constante na área de software.
+              </p>
+            </div>
+
+            <div class="skills-wrap">
+              <span class="skills-label mono">Conhecimentos &amp; Estudos</span>
+              <div id="skills-container" class="skills-list mono"></div>
+            </div>
+          </section>
+
+          <!-- WhatsApp -->
+          <section class="card wa-card">
+            <div>
+              <span class="wa-tag mono">Contato direto</span>
+              <h2>Vamos conversar sobre projetos ou oportunidades?</h2>
+              <p>Atendimento rápido pelo WhatsApp profissional.</p>
+            </div>
+
+            <!-- Troque 5598900000000 pelo seu WhatsApp com DDI + DDD -->
+            <a href="https://wa.me/5598900000000" target="_blank" rel="noopener noreferrer" class="btn-wa">
+              <span class="btn-wa-left">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+                Chamar no WhatsApp
+              </span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <!-- Coluna Direita -->
+      <aside class="col-right">
+        <!-- GitHub estilo código -->
+        <div class="card gh-card">
+          <div class="gh-header">
+            <div class="gh-title-wrap">
+              <div class="gh-icon-box">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+              </div>
+              <div>
+                <h2>GitHub</h2>
+                <span class="mono">@byreiis</span>
+              </div>
+            </div>
+
+            <button type="button" id="copy-gh" class="btn-copy mono">Copiar</button>
+          </div>
+
+          <div class="code-box mono">
+            <div class="code-dots">
+              <span class="dot-r" style="margin-left:0;"></span>
+              <span class="dot-b"></span>
+              <span class="code-filename">byreiis.config.js</span>
+            </div>
+            <p class="c-muted"><span class="c-red">const</span> <span class="c-blue">dev</span> = {</p>
+            <p class="c-light" style="padding-left:0.85rem;">user: <span class="c-sky">"byreiis"</span>,</p>
+            <p class="c-light" style="padding-left:0.85rem;">foco: <span class="c-sky">"Software &amp; Web"</span>,</p>
+            <p class="c-light" style="padding-left:0.85rem;">repos: <span class="c-rose">"projetos_e_estudos"</span></p>
+            <p class="c-muted">};</p>
+          </div>
+
+          <a href="https://github.com/byreiis" target="_blank" rel="noopener noreferrer" class="btn-gh">
+            <span>Explorar repositórios</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00A3FF" stroke-width="2">
+              <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Redes Sociais -->
+        <div class="card socials-card">
+          <div class="socials-head">
+            <span class="mono">Redes Sociais</span>
+            <span class="dot-b" style="width:6px;height:6px;"></span>
+          </div>
+
+          <div class="social-list">
+            <a href="https://www.instagram.com/eureiisdev/" target="_blank" rel="noopener noreferrer" class="social-item">
+              <div class="social-left">
+                <div class="social-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="social-name">Instagram</span>
+                  <span class="social-handle mono">@eureiisdev</span>
+                </div>
+              </div>
+              <svg class="social-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+
+            <a href="https://lnkd.in/p/dD-FJ3Yv" target="_blank" rel="noopener noreferrer" class="social-item">
+              <div class="social-left">
+                <div class="social-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                    <rect width="4" height="12" x="2" y="9" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="social-name">LinkedIn</span>
+                  <span class="social-handle mono">Wanderson Reis</span>
+                </div>
+              </div>
+              <svg class="social-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+
+            <a href="https://www.tiktok.com/@byreiis1" target="_blank" rel="noopener noreferrer" class="social-item">
+              <div class="social-left">
+                <div class="social-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="social-name">TikTok</span>
+                  <span class="social-handle mono">@byreiis1</span>
+                </div>
+              </div>
+              <svg class="social-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+
+            <a href="https://www.youtube.com/@byreiis" target="_blank" rel="noopener noreferrer" class="social-item yt">
+              <div class="social-left">
+                <div class="social-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+                    <path d="m10 15 5-3-5-3z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="social-name">YouTube</span>
+                  <span class="social-handle mono">@byreiis</span>
+                </div>
+              </div>
+              <svg class="social-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="mono">
+      <span>© <span id="year"></span> BYREIIS — Wanderson Reis</span>
+      <span>Ciência da Computação • Desenvolvimento</span>
+    </footer>
+  </div>
+
+  <script>
+    // Sempre que aprender algo novo, adicione aqui
+    const SKILLS = [
+      'Linux',
+      'HTML5',
+      'CSS3',
+      'JavaScript',
+      'Python',
+      'PHP',
+      'MySQL',
+      'Git',
+      'GitHub',
+      'WordPress'
+    ];
+
+    const skillsContainer = document.getElementById('skills-container');
+    SKILLS.forEach((tech) => {
+      const span = document.createElement('span');
+      span.className = tech === 'Linux' ? 'skill-tag highlight' : 'skill-tag';
+      span.textContent = tech;
+      skillsContainer.appendChild(span);
+    });
+
+    // Ano automático no rodapé
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Botão copiar link do GitHub
+    const copyBtn = document.getElementById('copy-gh');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('https://github.com/byreiis');
+        copyBtn.textContent = 'Copiado!';
+        setTimeout(() => {
+          copyBtn.textContent = 'Copiar';
+        }, 2000);
+      } catch {
+        copyBtn.textContent = 'Copiar';
+      }
+    });
+  </script>
+</body>
+</html>
